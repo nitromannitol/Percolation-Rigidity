@@ -95,7 +95,7 @@ special case for unions of lattice squares is proved.
 | Theorem 2.5 (quantitative) | `Rigidity.Assembly.EveryDimension.correctorQuantitativeInput_holds` | Bounds on the corrector. |
 | Proposition 2.6 | `Rigidity.Assembly.Unconditional.greenGradientHomogenization` | `∇ₓG(x, y)` is close to `Σᵢ ∇ℓ_{eᵢ}(x) ∂ᵢḠ(x − y)` above a minimal scale. |
 | Proposition 2.8 | `Rigidity.Assembly.Unconditional.mixed_green` | Decay of the mixed derivative `∇ₓ∇_y G` above a minimal scale. |
-| Lemma 2.13 (unions of lattice squares) | `Rigidity.Assembly.polyominoJordan` | Take a finite union of closed lattice squares with connected interior, connected complement in `S²` and only simple boundary points. Its boundary is a closed lattice polygon without repeated corner and is homeomorphic to the circle. |
+| Lemma 2.13 (unions of lattice squares) | `Rigidity.Assembly.polyominoJordan` | Let `Ω` be the interior of a finite union of closed lattice squares. If `Ω` is connected, its complement in `S²` is connected and every boundary point of `Ω` is simple, then `∂Ω` is homeomorphic to the circle and is a closed lattice polygon without repeated corner. |
 | Lemma 2.14 | `Rigidity.Topology.jordan_curve_theorem_sphere` | The Jordan curve theorem on the sphere `S²`. |
 | Lemma 2.16 | `Rigidity.Assembly.Unconditional.jordanCurves` | Arcs from `K` points of a Jordan curve to the north pole leave at least `K` components whose closure contains the pole. |
 | Lemma 3.1 | `Rigidity.Assembly.Unconditional.reductionToSlopeE1` | A nonconstant Lipschitz harmonic function forces `ℓ_{e₁}` to be Lipschitz. |
