@@ -95,7 +95,7 @@ special case for unions of lattice squares is proved.
 | Theorem 2.5 (quantitative) | `Rigidity.Assembly.EveryDimension.correctorQuantitativeInput_holds` | Bounds on the corrector. |
 | Proposition 2.6 | `Rigidity.Assembly.Unconditional.greenGradientHomogenization` | `∇ₓG(x, y)` is close to `Σᵢ ∇ℓ_{eᵢ}(x) ∂ᵢḠ(x − y)` above a minimal scale. |
 | Proposition 2.8 | `Rigidity.Assembly.Unconditional.mixed_green` | Decay of the mixed derivative `∇ₓ∇_y G` above a minimal scale. |
-| Lemma 2.13 (unions of lattice squares) | `Rigidity.Assembly.polyominoJordan` | A simply connected bounded planar domain whose boundary points are simple is bounded by a Jordan curve. |
+| Lemma 2.13 (unions of lattice squares) | `Rigidity.Assembly.polyominoJordan` | Take a finite union of closed lattice squares with connected interior, connected complement in `S²` and only simple boundary points. Its boundary is a closed lattice polygon without repeated corner and is homeomorphic to the circle. |
 | Lemma 2.14 | `Rigidity.Topology.jordan_curve_theorem_sphere` | The Jordan curve theorem on the sphere `S²`. |
 | Lemma 2.16 | `Rigidity.Assembly.Unconditional.jordanCurves` | Arcs from `K` points of a Jordan curve to the north pole leave at least `K` components whose closure contains the pole. |
 | Lemma 3.1 | `Rigidity.Assembly.Unconditional.reductionToSlopeE1` | A nonconstant Lipschitz harmonic function forces `ℓ_{e₁}` to be Lipschitz. |
@@ -190,7 +190,7 @@ Lean, through corrected forms of these statements or by other routes.
   comparator challenges under [`RigidityAudit/`](RigidityAudit/) contains one intentional `sorry`, in
   place of the proof of its theorem, and the matching solution gives the proof.
 - **Standard axioms only.** [`RigidityAudit/Axioms.lean`](RigidityAudit/Axioms.lean) prints the axioms
-  of every numbered result and of the main intermediate results, 1308 reports in all.
+  of every numbered result and of the main intermediate results, 1340 reports in all.
   [`scripts/check_axioms.py`](scripts/check_axioms.py) fails on any axiom other than `propext`,
   `Classical.choice` and `Quot.sound`, and on a missing report.
 - **Independent check of the statements.** Theorems 1.1, 1.2, 1.3 and 6.5 have two comparator pairs
@@ -254,7 +254,7 @@ pair is missing or rejected; its logs are kept under `.lake/comparator-logs/`.
 
 ## Repository layout
 
-`Rigidity/` and `Rigidity.lean` contain 875 Lean files with 196,843 lines.
+`Rigidity/` and `Rigidity.lean` contain 876 Lean files with 197,201 lines.
 
 ```text
 Rigidity.lean            the root module
