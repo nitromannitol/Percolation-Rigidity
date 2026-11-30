@@ -121,7 +121,8 @@ report of the library is [`RigidityAudit/Axioms.lean`](RigidityAudit/Axioms.lean
 | Proposition 2.3 of the paper (quoted from the literature) | [`Rigidity.Percolation.wellConnected_input_two`](Rigidity/Proofs/Percolation/PlanarWellConnected.lean), [`Rigidity.Percolation.wellConnected_input`](Rigidity/Proofs/Percolation/WellConnected.lean) | `d = 2` with `s = 1/800`, and every `d ≥ 2`; no hypothesis (see Departures) |
 | Lemma 2.14 of the paper (Hatcher, Proposition 2B.1) | [`Rigidity.Topology.jordan_curve_theorem_sphere`](Rigidity/Proofs/Topology/JordanCurveSphere.lean) | the Jordan curve theorem on `S²` for simple loops; no hypothesis |
 | Micciancio and Regev, Lemma 3.3 | [`Rigidity.Smoothing.micciancio_regev_smoothing`](Rigidity/Proofs/Smoothing/MicciancioRegev.lean) | the bound of the smoothing parameter of a lattice; no hypothesis |
-| Lemma 2.13 of the paper (Rudin, Remark 14.20) | [`Rigidity.Assembly.polyominoJordan`](Rigidity/Proofs/Assembly/Section2Polyomino.lean) | the case of the interior of a finite union of lattice squares; the general lemma is not formalized |
+| Lemma 2.13 of the paper (Rudin, Remark 14.20) | [`Rigidity.Assembly.polyominoJordan`](Rigidity/Proofs/Assembly/Section2Polyomino.lean) | The case of the interior of a finite union of lattice squares. The general Jordan conclusion remains open. |
+| Simple boundary points in the hypothesis of Lemma 2.13 | [`Rigidity.Section2.IsSimpleBoundaryPoint.exists_joinedIn_ball`](Rigidity/Proofs/Topology/SimpleBoundary.lean) | In any open planar set, sufficiently close interior points are joined inside any prescribed neighborhood of a simple boundary point. |
 | Antal and Pisztora, Theorem 1.1 | [`Rigidity.External.AntalPisztoraChemicalDistance`](Rigidity/External/ChemicalDistance.lean) | stated as a proposition; no numbered result uses it |
 
 ## Departures

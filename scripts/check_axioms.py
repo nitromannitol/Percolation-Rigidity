@@ -73,6 +73,9 @@ cited = {'Proposition 2.3', 'Theorem 2.4', 'Theorem 2.5', 'Lemma 2.13', 'Lemma 2
 further = {
     'Lemma 2.13 for unions of lattice squares (the form used at L2124)':
         ['Rigidity.Assembly.polyominoJordan'],
+    'Local paths at simple boundary points':
+        ['Rigidity.Section2.tendsto_visit_times',
+         'Rigidity.Section2.IsSimpleBoundaryPoint.exists_joinedIn_ball'],
     'Slab connectivity (Grimmett and Marstrand, d >= 3)':
         ['Rigidity.Percolation.uniformCubeSlabConnectivity_of_criticalProbability_lt'],
     'Proposition 2.3 for d >= 3 and its reduction to d = 2':

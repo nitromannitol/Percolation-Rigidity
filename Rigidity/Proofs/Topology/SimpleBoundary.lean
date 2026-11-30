@@ -5,8 +5,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 /-! # Simple boundary points
 
 The curve visitation property forces its visit times to tend to the terminal time. It also implies
-local interior path connectivity at a simple boundary point. This does not prove the general
-boundary homeomorphism theorem.
+local interior path connectivity at a simple boundary point.
 -/
 
 open Set Filter Topology

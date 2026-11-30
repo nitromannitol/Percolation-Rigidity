@@ -80,7 +80,9 @@ statement holds for almost every configuration `ω`, together with a proof
 The paper has 48 numbered results. The table lists each with the Lean declaration that proves it.
 Five of them are quoted from other works: Proposition 2.3, Theorems 2.4 and 2.5, and Lemmas 2.13 and
 2.14. Four of these are proved here. Lemma 2.13, a fact of plane topology, is used by no proof; its
-special case for unions of lattice squares is proved.
+special case for unions of lattice squares is proved. At a simple boundary point of any open
+planar set, sufficiently close interior points can be joined inside any prescribed neighborhood.
+[`IsSimpleBoundaryPoint.exists_joinedIn_ball`](Rigidity/Proofs/Topology/SimpleBoundary.lean)
 
 | Paper | Lean declaration | Content |
 | --- | --- | --- |
@@ -190,7 +192,7 @@ Lean, through corrected forms of these statements or by other routes.
   comparator challenges under [`RigidityAudit/`](RigidityAudit/) contains one intentional `sorry`, in
   place of the proof of its theorem, and the matching solution gives the proof.
 - **Standard axioms only.** [`RigidityAudit/Axioms.lean`](RigidityAudit/Axioms.lean) prints the axioms
-  of every numbered result and of the main intermediate results, 1340 reports in all.
+  of every numbered result and of the main intermediate results, 1342 reports in all.
   [`scripts/check_axioms.py`](scripts/check_axioms.py) fails on any axiom other than `propext`,
   `Classical.choice` and `Quot.sound`, and on a missing report.
 - **Independent check of the statements.** Theorems 1.1, 1.2, 1.3 and 6.5 have two comparator pairs
@@ -254,7 +256,7 @@ pair is missing or rejected; its logs are kept under `.lake/comparator-logs/`.
 
 ## Repository layout
 
-`Rigidity/` and `Rigidity.lean` contain 876 Lean files with 197,201 lines.
+`Rigidity/` and `Rigidity.lean` contain 877 Lean files with 197,308 lines.
 
 ```text
 Rigidity.lean            the root module

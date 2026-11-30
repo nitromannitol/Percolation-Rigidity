@@ -169,9 +169,9 @@ status:
     Lemma 2.14 enter as literature inputs, of which Proposition 2.3, Lemma 2.14, Theorem 2.4 (at
     order zero and at order one at the origin) and Theorem 2.5 (its qualitative and quantitative
     parts) are also proved, and Lemma 2.13 is used by no proof; its special case for unions of lattice squares, the form
-    applied in the proof of Proposition 5.12, is proved (Rigidity.Assembly.polyominoJordan), and
-    the general lemma is not formalized. README.md lists every numbered result with its Lean
-    declaration.
+    applied in the proof of Proposition 5.12, is proved (Rigidity.Assembly.polyominoJordan).
+    The local path property at general simple boundary points is also proved. The general Jordan
+    conclusion remains open. README.md lists every numbered result with its Lean declaration.
   sorry_count: 0
   sorry_count_scope: "Rigidity/ and Rigidity.lean"
   comparator_challenge_sorry_count: 8

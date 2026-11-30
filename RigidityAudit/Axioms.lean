@@ -2,6 +2,7 @@ import Rigidity
 import Rigidity.Proofs.Assembly.Main
 import Rigidity.Proofs.Assembly.Section2
 import Rigidity.Proofs.Assembly.Section2Polyomino
+import Rigidity.Proofs.Topology.SimpleBoundary
 import Rigidity.Proofs.Assembly.Section3
 import Rigidity.Proofs.Assembly.Section4
 import Rigidity.Proofs.Assembly.Section5
@@ -522,6 +523,8 @@ unions of lattice squares, the form applied at L2124, is reported as a further p
 #print axioms Rigidity.External.JordanCurveTheoremSphere              -- Lemma 2.14 (cited)
 #print axioms Rigidity.Assembly.jordanCurves                          -- Lemma 2.16
 #print axioms Rigidity.Assembly.polyominoJordan    -- Lemma 2.13 for unions of lattice squares (L2124)
+#print axioms Rigidity.Section2.tendsto_visit_times
+#print axioms Rigidity.Section2.IsSimpleBoundaryPoint.exists_joinedIn_ball
 
 -- Section 3
 #print axioms Rigidity.Assembly.reductionToSlopeE1                    -- Lemma 3.1
