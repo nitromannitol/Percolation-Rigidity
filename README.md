@@ -10,13 +10,10 @@ A Lean 4 formalization of the paper
 > Transactions of the American Mathematical Society 378(6) (2025), 3823–3896,
 > [doi:10.1090/tran/9264](https://doi.org/10.1090/tran/9264).
 
-The paper shows that harmonic functions on the infinite cluster of supercritical bond percolation
-on `ℤᵈ` are far more rigid than those on `ℤᵈ`: almost surely, the Lipschitz ones and the
-integer-valued ones of linear growth are constant. It also proves a unique continuation theorem in
-the plane, and that the abelian sandpile chain on the cluster in the box `[−n, n]ᵈ` mixes in time of
-order `nᵈ log n`. Every result that the paper proves is proved in Lean, and so are the results that
-it quotes from other works and uses. The main theorems therefore hold with no assumption beyond the
-setting of the paper, and the proofs use only the standard axioms of Lean.
+On the infinite cluster of supercritical bond percolation, almost surely every Lipschitz harmonic function and every integer-valued harmonic function of linear growth is constant.
+The paper also proves [unique continuation in the plane](#all-numbered-results).
+On the cluster in $[-n,n]^d$, the [abelian sandpile chain](#the-main-theorems-in-lean) mixes in time of order $n^d\log n$.
+Lean proves the paper's results and the cited results used in their proofs.
 
 ## The paper
 
