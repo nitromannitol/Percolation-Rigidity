@@ -1,6 +1,7 @@
 import Rigidity.Draft.Section2Polyomino
 import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
 /-! # Simple boundary points
 
@@ -103,5 +104,58 @@ theorem IsSimpleBoundaryPoint.exists_joinedIn_ball
   have hodd : (2 * N + 1) / 2 = N := by omega
   apply hab N
   simpa [hγt, u, hodd] using hjoin
+
+/-- A bounded open planar set with simple boundary points has a uniform interior path radius. -/
+theorem exists_uniform_joinedIn_ball
+    {Ω : Set (EuclideanSpace ℝ (Fin 2))} (hΩ : IsOpen Ω)
+    (hb : Bornology.IsBounded Ω) (hs : ∀ z ∈ frontier Ω, IsSimpleBoundaryPoint Ω z)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ δ > 0, ∀ x ∈ Ω, ∀ y ∈ Ω, dist y x < δ →
+      JoinedIn (Ω ∩ Metric.ball x ε) x y := by
+  classical
+  have hhalf : 0 < ε / 2 := by linarith
+  have hlocal : ∀ z ∈ closure Ω, ∃ r > 0, r ≤ ε / 2 ∧
+      ∀ x ∈ Ω ∩ Metric.ball z r, ∀ y ∈ Ω ∩ Metric.ball z r,
+        JoinedIn (Ω ∩ Metric.ball z (ε / 2)) x y := by
+    intro z hz
+    by_cases hzΩ : z ∈ Ω
+    · obtain ⟨a, ha, haΩ⟩ := Metric.isOpen_iff.1 hΩ z hzΩ
+      refine ⟨min a (ε / 2), lt_min ha hhalf, min_le_right _ _, ?_⟩
+      intro x hx y hy
+      have hball : Metric.ball z (min a (ε / 2)) ⊆ Ω ∩ Metric.ball z (ε / 2) := by
+        intro w hw
+        exact ⟨haΩ (Metric.ball_subset_ball (min_le_left _ _) hw),
+          Metric.ball_subset_ball (min_le_right _ _) hw⟩
+      exact (((convex_ball z _).isPathConnected ⟨x, hx.2⟩).joinedIn x hx.2 y hy.2).mono hball
+    · have hfront : z ∈ frontier Ω := by
+        rw [hΩ.frontier_eq]
+        exact ⟨hz, hzΩ⟩
+      obtain ⟨a, ha, hjoin⟩ := (hs z hfront).exists_joinedIn_ball hΩ hfront hhalf
+      refine ⟨min a (ε / 2), lt_min ha hhalf, min_le_right _ _, ?_⟩
+      intro x hx y hy
+      exact hjoin x ⟨hx.1, Metric.ball_subset_ball (min_le_left _ _) hx.2⟩
+        y ⟨hy.1, Metric.ball_subset_ball (min_le_left _ _) hy.2⟩
+  choose r hrpos hrle hrjoin using hlocal
+  let c : closure Ω → Set (EuclideanSpace ℝ (Fin 2)) :=
+    fun z => Metric.ball z (r z z.property)
+  have hcover : closure Ω ⊆ ⋃ z : closure Ω, c z := by
+    intro z hz
+    exact mem_iUnion.2 ⟨⟨z, hz⟩, Metric.mem_ball_self (hrpos z hz)⟩
+  obtain ⟨δ, hδ, hδcover⟩ := lebesgue_number_lemma_of_metric hb.isCompact_closure
+    (fun _ => Metric.isOpen_ball) hcover
+  refine ⟨δ, hδ, ?_⟩
+  intro x hx y hy hxy
+  obtain ⟨z, hz⟩ := hδcover x (subset_closure hx)
+  have hxz : x ∈ c z := hz (Metric.mem_ball_self hδ)
+  have hyz : y ∈ c z := hz hxy
+  apply (hrjoin z z.property x ⟨hx, hxz⟩ y ⟨hy, hyz⟩).mono
+  intro w hw
+  refine ⟨hw.1, ?_⟩
+  have hxz' : dist x z < ε / 2 := hxz.trans_le (hrle z z.property)
+  have hwz : dist w z < ε / 2 := hw.2
+  change dist w x < ε
+  calc
+    dist w x ≤ dist w z.1 + dist z.1 x := dist_triangle _ _ _
+    _ < ε := by rw [dist_comm z.1 x]; linarith
 
 end Rigidity.Section2
