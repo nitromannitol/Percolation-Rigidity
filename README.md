@@ -75,10 +75,10 @@ statement holds for almost every configuration `ω`, together with a proof
 ## All numbered results
 
 The paper has 48 numbered results. The table lists each with the Lean declaration that proves it.
-Five of them are quoted from other works: Proposition 2.3, Theorems 2.4 and 2.5, and Lemmas 2.13 and
-2.14. Four of these are proved here. Lemma 2.13, a fact of plane topology, is used by no proof; its
-special case for unions of lattice squares is proved. At a simple boundary point of any open
-planar set, sufficiently close interior points can be joined inside any prescribed neighborhood.
+The cited plane-topology Lemma 2.13 is proved for every bounded simply connected planar domain
+with simple boundary. The separate lattice-square case also gives a lattice polygon. At a simple
+boundary point of any open planar set, sufficiently close interior points can be joined inside
+any prescribed neighborhood.
 [`IsSimpleBoundaryPoint.exists_joinedIn_ball`](Rigidity/Proofs/Topology/SimpleBoundary.lean)
 
 | Paper | Lean declaration | Content |
@@ -94,6 +94,7 @@ planar set, sufficiently close interior points can be joined inside any prescrib
 | Theorem 2.5 (quantitative) | `Rigidity.Assembly.EveryDimension.correctorQuantitativeInput_holds` | Bounds on the corrector. |
 | Proposition 2.6 | `Rigidity.Assembly.Unconditional.greenGradientHomogenization` | `∇ₓG(x, y)` is close to `Σᵢ ∇ℓ_{eᵢ}(x) ∂ᵢḠ(x − y)` above a minimal scale. |
 | Proposition 2.8 | `Rigidity.Assembly.Unconditional.mixed_green` | Decay of the mixed derivative `∇ₓ∇_y G` above a minimal scale. |
+| Lemma 2.13 | `Rigidity.Assembly.simpleBoundaryJordan` | A bounded simply connected planar domain with simple boundary has boundary homeomorphic to the circle. |
 | Lemma 2.13 (unions of lattice squares) | `Rigidity.Assembly.polyominoJordan` | Let `Ω` be the interior of a finite union of closed lattice squares. If `Ω` is connected, its complement in `S²` is connected and every boundary point of `Ω` is simple, then `∂Ω` is homeomorphic to the circle and is a closed lattice polygon without repeated corner. |
 | Lemma 2.14 | `Rigidity.Topology.jordan_curve_theorem_sphere` | The Jordan curve theorem on the sphere `S²`. |
 | Lemma 2.16 | `Rigidity.Assembly.Unconditional.jordanCurves` | Arcs from `K` points of a Jordan curve to the north pole leave at least `K` components whose closure contains the pole. |
@@ -180,8 +181,8 @@ Lean, through corrected forms of these statements or by other routes.
 - **Theorem 6.5.** The chain starts from the saturated sandpile, with `deg − 1` chips at each site.
   The Lean statement asserts that almost surely, for all large `n`, some largest open cluster of `Q_n`
   lies in `𝒞_∞`, and that the two bounds hold for every such cluster that meets the boundary of `Q_n`.
-- **Not formalized.** Lemma 2.13 in general, which no proof uses; the remarks, problems and
-  conjectures of the paper; the figures.
+- **Scope.** The formalization covers the numbered results. The paper's remarks, problems,
+  conjectures and figures are outside its scope.
 
 ## Checking the proofs
 
@@ -189,7 +190,7 @@ Lean, through corrected forms of these statements or by other routes.
   comparator challenges under [`RigidityAudit/`](RigidityAudit/) contains one intentional `sorry`, in
   place of the proof of its theorem, and the matching solution gives the proof.
 - **Standard axioms only.** [`RigidityAudit/Axioms.lean`](RigidityAudit/Axioms.lean) prints the axioms
-  of every numbered result and of the main intermediate results, 1342 reports in all.
+  of every numbered result and of the main intermediate results, 1344 reports in all.
   [`scripts/check_axioms.py`](scripts/check_axioms.py) fails on any axiom other than `propext`,
   `Classical.choice` and `Quot.sound`, and on a missing report.
 - **Independent check of the statements.** Theorems 1.1, 1.2, 1.3 and 6.5 have two comparator pairs

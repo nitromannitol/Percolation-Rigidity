@@ -13,7 +13,7 @@ import re
 import sys
 
 # Numbered result -> its Lean declarations. A proved result is reported through its theorem, a
-# cited result through the proposition that states it; Lemma 2.13 is cited and used by no proof.
+# literature input through the proposition that states it.
 results = {
     'Theorem 1.1': ['Rigidity.Assembly.Main.lipschitz'],
     'Theorem 1.2': ['Rigidity.Assembly.Main.integerValuedLinearGrowth'],
@@ -26,7 +26,7 @@ results = {
                     'Rigidity.External.CorrectorQuantitativeInput'],
     'Proposition 2.6': ['Rigidity.Assembly.Main.greenGradientHomogenization'],
     'Proposition 2.8': ['Rigidity.mixed_green'],
-    'Lemma 2.13': [],
+    'Lemma 2.13': ['Rigidity.Assembly.simpleBoundaryJordan'],
     'Lemma 2.14': ['Rigidity.External.JordanCurveTheoremSphere'],
     'Lemma 2.16': ['Rigidity.Assembly.jordanCurves'],
     'Lemma 3.1': ['Rigidity.Assembly.reductionToSlopeE1'],
@@ -67,10 +67,12 @@ results = {
     'Proposition 6.4': ['Rigidity.integer_valued_compact_support'],
     'Theorem 6.5': ['Rigidity.Assembly.Main.slowMixing'],
 }
-cited = {'Proposition 2.3', 'Theorem 2.4', 'Theorem 2.5', 'Lemma 2.13', 'Lemma 2.14'}
+cited = {'Proposition 2.3', 'Theorem 2.4', 'Theorem 2.5', 'Lemma 2.14'}
 # Further proved results: results that are not numbered results of the paper, proofs of literature
 # inputs, and forms of the main theorems with fewer hypotheses.
 further = {
+    'Riemann mapping theorem for bounded simply connected planar domains':
+        ['Rigidity.External.RiemannMap.exists_conformalEquiv_ball_of_spherical_compl'],
     'Lemma 2.13 for unions of lattice squares (the form used at L2124)':
         ['Rigidity.Assembly.polyominoJordan'],
     'Local paths at simple boundary points':
@@ -1476,8 +1478,7 @@ if missing:
 proved = [r for r in results if r not in cited]
 print(f'All {len(results)} numbered results checked: the {len(proved)} proved results '
       f'({sum(len(results[r]) for r in proved)} theorems) and the propositions stating '
-      f'{len(cited) - 1} cited results ({sum(len(results[r]) for r in cited)} declarations) '
-      f'use only propext, Classical.choice and Quot.sound; Lemma 2.13 is cited and used by no '
-      f'Lean proof.')
+      f'{len(cited)} literature inputs ({sum(len(results[r]) for r in cited)} declarations) '
+      f'use only propext, Classical.choice and Quot.sound.')
 print(f'The {len(further)} further proved result(s) ({", ".join(further)}) use only propext, '
       f'Classical.choice and Quot.sound.')

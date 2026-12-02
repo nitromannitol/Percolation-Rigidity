@@ -7,8 +7,8 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 Lemma 2.13 as printed (Rudin, *Real and Complex Analysis*, Remark 14.20, after Theorem 14.19): the
 boundary of a bounded simply connected plane domain all of whose boundary points are simple is a
-Jordan curve. The general lemma is **not formalized**. The proof of Proposition 5.12 applies it
-only at L2124, to the interior `𝒮` of a finite union `A + [-1/2, 1/2]²` of closed lattice squares,
+Jordan curve, as proved in `Rigidity.Proofs.Assembly.Section2SimpleBoundary`. The proof of
+Proposition 5.12 applies it at L2124 to the interior `𝒮` of a finite union `A + [-1/2, 1/2]²` of closed lattice squares,
 `A ⊆ ℤ²`, which is connected with connected complement in `S²`, and whose boundary points are
 simple. `PolyominoJordanStmt` is this case: `∂𝒮` is a closed lattice polygon without repeated
 corner, hence homeomorphic to the circle `S¹`.
@@ -51,8 +51,8 @@ are `M ≥ 3` lattice points `c 0, …, c (M - 1)`, pairwise distinct, with `c M
 `c (i + 1)` adjacent, such that `∂Ω` is the union of the unit segments between the corners
 `c i + (1/2, 1/2)` and `c (i + 1) + (1/2, 1/2)`.
 
-This is the special case of Lemma 2.13 (Rudin, Remark 14.20) that the draft uses; the general
-Lemma 2.13 is not formalized. -/
+This is the special case of Lemma 2.13 used in the paper's proof of Proposition 5.12. It adds the
+lattice polygon to the general Jordan conclusion of `Rigidity.Assembly.simpleBoundaryJordan`. -/
 def PolyominoJordanStmt : Prop :=
   ∀ (A : Set (Vertex 2)), A.Finite →
     ∀ (σ : EuclideanSpace ℝ (Fin 2) → S2), IsOpenEmbedding σ → range σ = {northPole}ᶜ →

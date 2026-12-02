@@ -7,7 +7,8 @@ import Rigidity.Proofs.Topology.Polyomino.Main
 of the corrected draft that the proof of Proposition 5.12 uses at L2124: for a finite union of
 closed lattice squares whose interior `𝒮` is connected, with connected complement in `S²` and all
 boundary points simple, `∂𝒮` is a closed lattice polygon without repeated corner, homeomorphic
-to the circle. The general Lemma 2.13 (Rudin, Remark 14.20) is not formalized.
+to the circle. The general Lemma 2.13 (Rudin, Remark 14.20) is proved by
+`Rigidity.Assembly.simpleBoundaryJordan`.
 
 The proof scales the plane by `1/2` and applies
 `Rigidity.Proofs.Topology.Polyomino.frontier_eq_polyTrace` to the cells of side `1/2`. It uses
@@ -64,8 +65,7 @@ theorem two_smul_mpt {h : E2 ≃ₜ E2} (hh : ∀ q, h q = (2 : ℝ) • q) (m :
 /-- **Lemma 2.13, in the form used at L2124 of the corrected draft** (the proof of
 Proposition 5.12): the boundary of the interior of a finite union of closed lattice squares which
 is connected, has connected complement in `S²` and only simple boundary points is a closed lattice
-polygon without repeated corner, homeomorphic to the circle. The general Lemma 2.13 is not
-formalized, and no Lean proof uses this lemma. -/
+polygon without repeated corner, homeomorphic to the circle. -/
 theorem polyominoJordan : PolyominoJordanStmt := by
   intro A hA σ hσ hσr Ω hΩ hconn hcompl hsimple
   obtain ⟨h, hh⟩ : ∃ h : E2 ≃ₜ E2, ∀ q, h q = (2 : ℝ) • q :=
