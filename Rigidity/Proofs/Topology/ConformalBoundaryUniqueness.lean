@@ -112,9 +112,8 @@ theorem eq_of_tendsto_approach_curves {g : ℂ → ℂ} {a b₁ b₂ : ℂ}
       (le_of_not_gt (hnotlt γ₁ γ₂ b₁ b₂ hc₁ hc₂ hd₁ hd₂ ha₁ ha₂ hb₁ hb₂ ℓ))
   exact Complex.ext (heq Complex.reCLM) (heq Complex.imCLM)
 
-/-- With both local interior joins and access curves, a bounded domain conformally equivalent
-    to the disk has frontier homeomorphic to the unit circle. -/
-theorem nonempty_frontier_homeomorph_sphere_of_conformal {U : Set ℂ} {f g : ℂ → ℂ}
+/-- The continuous extension is a bijection from the frontier to the unit circle. -/
+theorem continuousOn_extendFrom_and_bijOn_frontier {U : Set ℂ} {f g : ℂ → ℂ}
     (hU : IsOpen U) (hb : Bornology.IsBounded U)
     (hf : MapsTo f U (ball 0 1)) (hg : MapsTo g (ball 0 1) U)
     (hgf : LeftInvOn g f U) (hfg : LeftInvOn f g (ball 0 1))
@@ -123,7 +122,8 @@ theorem nonempty_frontier_homeomorph_sphere_of_conformal {U : Set ℂ} {f g : �
       ∀ w ∈ U ∩ ball x δ, JoinedIn (U ∩ ball x r) z w)
     (haccess : ∀ x ∈ frontier U, ∃ γ : ℝ → ℂ, ContinuousOn γ (Ico 0 1) ∧
       MapsTo γ (Ico 0 1) U ∧ Tendsto γ (𝓝[<] 1) (𝓝 x)) :
-    Nonempty (frontier U ≃ₜ sphere (0 : ℂ) 1) := by
+    ContinuousOn (extendFrom U f) (closure U) ∧
+      BijOn (extendFrom U f) (frontier U) (sphere (0 : ℂ) 1) := by
   obtain ⟨hcont, hmap, hsurj⟩ := continuousOn_extendFrom_and_mapsTo_frontier hU hb
     hf hg hgf hfg hfd hgd.continuousOn hlocal
   let F := extendFrom U f
@@ -154,11 +154,91 @@ theorem nonempty_frontier_homeomorph_sphere_of_conformal {U : Set ℂ} {f g : �
     rw [← hxy] at ηF'
     exact eq_of_tendsto_approach_curves ha hgd hfg.injOn (hb.subset hg.image_subset)
       ηc ηc' ηD ηD' ηF ηF' ηx ηy
+  exact ⟨hcont, hmap, hInj, hsurj⟩
+
+/-- With both local interior joins and access curves, a bounded domain conformally equivalent
+    to the disk has frontier homeomorphic to the unit circle. -/
+theorem nonempty_frontier_homeomorph_sphere_of_conformal {U : Set ℂ} {f g : ℂ → ℂ}
+    (hU : IsOpen U) (hb : Bornology.IsBounded U)
+    (hf : MapsTo f U (ball 0 1)) (hg : MapsTo g (ball 0 1) U)
+    (hgf : LeftInvOn g f U) (hfg : LeftInvOn f g (ball 0 1))
+    (hfd : DifferentiableOn ℂ f U) (hgd : DifferentiableOn ℂ g (ball 0 1))
+    (hlocal : ∀ x ∈ frontier U, ∀ r > 0, ∃ δ > 0, ∀ z ∈ U ∩ ball x δ,
+      ∀ w ∈ U ∩ ball x δ, JoinedIn (U ∩ ball x r) z w)
+    (haccess : ∀ x ∈ frontier U, ∃ γ : ℝ → ℂ, ContinuousOn γ (Ico 0 1) ∧
+      MapsTo γ (Ico 0 1) U ∧ Tendsto γ (𝓝[<] 1) (𝓝 x)) :
+    Nonempty (frontier U ≃ₜ sphere (0 : ℂ) 1) := by
+  obtain ⟨hcont, hbij⟩ := continuousOn_extendFrom_and_bijOn_frontier hU hb
+    hf hg hgf hfg hfd hgd hlocal haccess
   letI : CompactSpace (frontier U) := isCompact_iff_compactSpace.mp
     (hb.isCompact_closure.of_isClosed_subset isClosed_frontier frontier_subset_closure)
-  let e : frontier U ≃ sphere (0 : ℂ) 1 := Equiv.ofBijective _ (BijOn.bijective ⟨hmap, hInj, hsurj⟩)
+  let e : frontier U ≃ sphere (0 : ℂ) 1 := Equiv.ofBijective _ hbij.bijective
   have he : Continuous e :=
     ((hcont.mono frontier_subset_closure).restrict).subtype_mk _
   exact ⟨he.homeoOfEquivCompactToT2⟩
+
+/-- The continuous extension of a conformal inverse pair is a homeomorphism of the closure
+    onto the closed unit disk, and agrees with the original map on the domain. -/
+theorem exists_closure_homeomorph_closedBall_of_conformal {U : Set ℂ} {f g : ℂ → ℂ}
+    (hU : IsOpen U) (hb : Bornology.IsBounded U)
+    (hf : MapsTo f U (ball 0 1)) (hg : MapsTo g (ball 0 1) U)
+    (hgf : LeftInvOn g f U) (hfg : LeftInvOn f g (ball 0 1))
+    (hfd : DifferentiableOn ℂ f U) (hgd : DifferentiableOn ℂ g (ball 0 1))
+    (hlocal : ∀ x ∈ frontier U, ∀ r > 0, ∃ δ > 0, ∀ z ∈ U ∩ ball x δ,
+      ∀ w ∈ U ∩ ball x δ, JoinedIn (U ∩ ball x r) z w)
+    (haccess : ∀ x ∈ frontier U, ∃ γ : ℝ → ℂ, ContinuousOn γ (Ico 0 1) ∧
+      MapsTo γ (Ico 0 1) U ∧ Tendsto γ (𝓝[<] 1) (𝓝 x)) :
+    ∃ e : closure U ≃ₜ closedBall (0 : ℂ) 1,
+      ∀ z (hz : z ∈ U), (e ⟨z, subset_closure hz⟩ : ℂ) = f z := by
+  obtain ⟨hcont, hfront⟩ := continuousOn_extendFrom_and_bijOn_frontier hU hb
+    hf hg hgf hfg hfd hgd hlocal haccess
+  let F := extendFrom U f
+  have hF (z : ℂ) (hz : z ∈ U) : F z = f z :=
+    extendFrom_extends hfd.continuousOn z hz
+  have hfrontier (z : ℂ) (hz : z ∈ closure U) (hzU : z ∉ U) : z ∈ frontier U := by
+    rw [hU.frontier_eq]
+    exact ⟨hz, hzU⟩
+  have hball (z : ℂ) (hz : z ∈ U) : F z ∈ ball (0 : ℂ) 1 := by
+    rw [hF z hz]
+    exact hf hz
+  have hmap : MapsTo F (closure U) (closedBall (0 : ℂ) 1) := by
+    intro z hz
+    by_cases hzU : z ∈ U
+    · exact ball_subset_closedBall (hball z hzU)
+    · exact sphere_subset_closedBall (hfront.1 (hfrontier z hz hzU))
+  have hinj : InjOn F (closure U) := by
+    intro x hx y hy hxy
+    by_cases hxU : x ∈ U
+    · by_cases hyU : y ∈ U
+      · apply hgf.injOn hxU hyU
+        simpa only [hF x hxU, hF y hyU] using hxy
+      · have hxball := hball x hxU
+        have hysphere := hfront.1 (hfrontier y hy hyU)
+        rw [hxy] at hxball
+        exact False.elim ((not_lt_of_ge (mem_sphere.mp hysphere).ge) (mem_ball.mp hxball))
+    · by_cases hyU : y ∈ U
+      · have hxsphere := hfront.1 (hfrontier x hx hxU)
+        have hyball := hball y hyU
+        rw [← hxy] at hyball
+        exact False.elim ((not_lt_of_ge (mem_sphere.mp hxsphere).ge) (mem_ball.mp hyball))
+      · exact hfront.2.1 (hfrontier x hx hxU) (hfrontier y hy hyU) hxy
+  have hsurj : SurjOn F (closure U) (closedBall (0 : ℂ) 1) := by
+    intro w hw
+    have hw' : w ∈ ball (0 : ℂ) 1 ∪ sphere (0 : ℂ) 1 := by
+      rw [ball_union_sphere]
+      exact hw
+    rcases hw' with hw | hw
+    · refine ⟨g w, subset_closure (hg hw), ?_⟩
+      rw [hF _ (hg hw), hfg hw]
+    · obtain ⟨z, hz, hzw⟩ := hfront.2.2 hw
+      exact ⟨z, frontier_subset_closure hz, hzw⟩
+  letI : CompactSpace (closure U) := isCompact_iff_compactSpace.mp hb.isCompact_closure
+  let e : closure U ≃ closedBall (0 : ℂ) 1 :=
+    Equiv.ofBijective _ (BijOn.bijective ⟨hmap, hinj, hsurj⟩)
+  have he : Continuous e := hcont.restrict.subtype_mk _
+  refine ⟨he.homeoOfEquivCompactToT2, ?_⟩
+  intro z hz
+  change F z = f z
+  exact hF z hz
 
 end Rigidity.Section2
