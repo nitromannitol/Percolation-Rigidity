@@ -306,7 +306,6 @@ the library [Lattice-Probability](https://github.com/nitromannitol/Lattice-Proba
 
 ## License
 
-The Lean development is licensed under the Apache License 2.0; see [`LICENSE`](LICENSE). The
-copied modules listed in [Copied code](#copied-code) keep the terms of their sources. The paper
-sources in [`paper/`](paper/) are included with the permission of the paper's authors and are not
-covered by the Apache license.
+The Lean library, software, documentation and included paper are distributed under the
+[Apache License 2.0](LICENSE). The copied modules listed in [Copied code](#copied-code) keep the
+terms of their sources. Cited third-party works and dependencies retain their own licenses.

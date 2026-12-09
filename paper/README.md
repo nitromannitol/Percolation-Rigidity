@@ -8,8 +8,8 @@ This directory holds the paper that the Lean development formalizes:
 > [doi:10.1090/tran/9264](https://doi.org/10.1090/tran/9264);
 > [arXiv:2303.04736](https://arxiv.org/abs/2303.04736).
 
-It is included with the permission of its authors and is not covered by the Apache license of the
-Lean code.
+It is included with the permission of its authors and is distributed with the repository under the
+Apache License 2.0 ([`LICENSE`](../LICENSE)).
 
 | File | Content |
 | --- | --- |

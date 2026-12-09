@@ -52,7 +52,7 @@ sources:
       doi:10.1090/tran/9264; arXiv:2303.04736. The statements follow the corrected draft
       paper/percolation-harmonic-corrected.tex, whose corrections are marked in the source and listed
       in paper/CORRECTIONS.md; the unmodified arXiv v2 source is paper/percolation-harmonic.tex.
-    license: "authors' copyright; included with the authors' permission"
+    license: "Apache-2.0"
     author_endorsement: "participated"
   - title: "Elliptic regularity and quantitative homogenization on percolation clusters"
     authors: ["Scott Armstrong", "Paul Dario"]
